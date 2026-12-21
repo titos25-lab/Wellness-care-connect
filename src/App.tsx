@@ -25,7 +25,7 @@ const slides = [
   { image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1800&q=85', alt: 'Personal trainer a orientar exercício físico', title: 'Invista no seu bem-estar', caption: 'Construa hábitos activos com orientação ajustada aos seus objectivos.', professional: 'Personal Trainer' },
 ];
 function App() {
-  if (window.location.pathname.replace(/\\/$/, '') === '/Wellness-care-connect/jogo' || window.location.pathname.replace(/\\/$/, '') === '/jogo') return <Game />;
+  if (window.location.search.includes('jogo') || window.location.pathname.replace(/\\/$/, '') === '/Wellness-care-connect/jogo' || window.location.pathname.replace(/\\/$/, '') === '/jogo') return <Game />;
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('Todas');
   const [showRequest, setShowRequest] = useState(false);
