@@ -1,4 +1,4 @@
-name: Deploy Wellness Care Connect to GitHub Pages
+name: Deploy 30 Segundos to GitHub Pages
 
 on:
   push:
