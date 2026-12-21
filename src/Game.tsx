@@ -43,7 +43,7 @@ export default function Game() {
   const connect = useCallback(async (roomCode:string) => {
     if(!supabase){ alert('O jogo em dois celulares precisa da ligação Supabase. Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.'); return; }
     channel.current?.unsubscribe();
-    const ch=supabase.channel('wellness-game-'+roomCode,{config:{broadcast:{self:false}}});
+    const ch=supabase.channel('30-segundos-game-'+roomCode,{config:{broadcast:{self:false}}});
     ch.on('broadcast',{event:'game'},({payload}: {payload:GameState})=>{ if(payload){setState(payload);stateRef.current=payload;} });
     ch.subscribe((status:string)=>{
       if(status==='SUBSCRIBED'){
@@ -73,7 +73,7 @@ export default function Game() {
   const skip=()=>publish({...stateRef.current,card:randomCard()});
   const reset=()=>publish({...initial,team,card:randomCard(),turn:team});
   return <main className="game-page">
-    <header className="game-header"><a href="/" className="game-back"><ArrowLeft size={18}/> Wellness Care</a><span className="game-brand">DESAFIO 30 SEGUNDOS</span></header>
+    <header className="game-header"><a href="/" className="game-back"><ArrowLeft size={18}/> 30 Segundos</a><span className="game-brand">DESAFIO 30 SEGUNDOS</span></header>
     <section className="game-shell">
       <div className="game-intro"><span className="game-eyebrow">JOGO DE EQUIPAS</span><h1>30 segundos<span>.</span></h1><p>Uma palavra. Muitas pistas. Trinta segundos para a tua equipa adivinhar!</p></div>
       {!room ? <div className="game-lobby">
